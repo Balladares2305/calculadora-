@@ -40,6 +40,7 @@ Préstamos comprueba al usuario en la API de Usuarios y solicita a Libros una re
 | Ginger Ortega | Microservicio de Libros y disponibilidad |
 | Diana Acuña | Microservicio de Préstamos e integración entre servicios |
 | Jhon Macias | Pruebas y documentación |
+| Domenic Pazmiño | Participante |
 
 ## Repositorio compartido
 
