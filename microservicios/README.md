@@ -34,14 +34,12 @@ Préstamos comprueba al usuario en la API de Usuarios y solicita a Libros una re
 
 ## Aportes por integrante
 
-Reemplace los campos pendientes por los nombres de los integrantes y sus aportes reales.
-
-| Integrante | Aporte |
+| Integrante | Aporte realizado |
 | --- | --- |
-| Pendiente de completar | Microservicio de Usuarios y persistencia |
-| Pendiente de completar | Microservicio de Libros y disponibilidad |
-| Pendiente de completar | Microservicio de Préstamos e integración entre servicios |
-| Pendiente de completar | Frontend, pruebas y documentación |
+| Danny Balladares | Microservicio de Usuarios y persistencia |
+| Ginger Ortega | Microservicio de Libros y disponibilidad |
+| Diana Acuña | Microservicio de Préstamos e integración entre servicios |
+| Jhon Macias | Pruebas y documentación |
 
 ## Repositorio compartido
 
