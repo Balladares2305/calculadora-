@@ -1,0 +1,4 @@
+datos/*.sqlite
+datos/*.sqlite-shm
+datos/*.sqlite-wal
+__pycache__/

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Administración de usuarios, libros y préstamos mediante microservicios REST.">
+    <title>Biblioteca distribuida</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="logo" aria-hidden="true">UTM</div>
+      <div class="brand"><small>APLICACIÓN WEB · API REST</small><h1>Biblioteca <span>distribuida</span></h1></div>
+      <button class="refresh" id="refresh" type="button">↻ <span>Actualizar</span></button>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <h2>UNIVERSIDAD TÈCNICA DE MANABÌ<br><span>PRESENTACION DE TRES MICROSERVICIOS</span></h2>
+        <h2>Todo conectado.<br><span>Cada dato en su lugar.</span></h2>
+        <p>Registra lectores y libros, genera préstamos validados en tiempo real y consulta el historial.</p>
+        <p class="connection" id="connection" role="status">Conectando con las APIs…</p>
+      </section>
+
+      <section class="grid" aria-label="Administración de la biblioteca">
+        <article class="panel">
+          <div class="panel-header"><span class="step">01</span><div><small>MICROSERVICIO DE USUARIOS</small><h2>Usuarios</h2></div></div>
+          <form id="user-form">
+            <label for="user-name">Nombre completo</label><input id="user-name" name="nombre" autocomplete="name" placeholder="Nombre del usuario" required>
+            <label for="user-email">Correo electrónico</label><input id="user-email" name="correo" type="email" autocomplete="email" placeholder="usuario@correo.com" required>
+            <button class="button" type="submit">Registrar usuario <span>↗</span></button>
+          </form>
+          <div class="list-heading"><h3>Usuarios registrados</h3><span id="user-count">0</span></div>
+          <ul class="simple-list" id="users-list" aria-live="polite"></ul>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header"><span class="step">02</span><div><small>MICROSERVICIO DE LIBROS</small><h2>Libros</h2></div></div>
+          <form id="book-form">
+            <label for="book-title">Título</label><input id="book-title" name="titulo" placeholder="Título del libro" required>
+            <div class="row">
+              <div><label for="book-author">Autor</label><input id="book-author" name="autor" placeholder="Autor"></div>
+              <div><label for="book-isbn">ISBN</label><input id="book-isbn" name="isbn" placeholder="ISBN"></div>
+            </div>
+            <button class="button" type="submit">Registrar libro <span>↗</span></button>
+          </form>
+          <div class="list-heading"><h3>Inventario de libros</h3><span id="book-count">0</span></div>
+          <ul class="simple-list" id="books-list" aria-live="polite"></ul>
+        </article>
+
+        <article class="panel loans">
+          <div class="panel-header"><span class="step">03</span><div><small>MICROSERVICIO DE PRÉSTAMOS</small><h2>Préstamos e historial</h2></div></div>
+          <p class="hint">Antes de registrar, Préstamos consulta Usuarios y reserva el ejemplar en Libros.</p>
+          <form id="loan-form" class="loan-form">
+            <div><label for="loan-user">Usuario</label><select id="loan-user" name="usuario_id" required><option value="">Registra un usuario primero</option></select></div>
+            <div><label for="loan-book">Libro disponible</label><select id="loan-book" name="libro_id" required><option value="">Registra un libro primero</option></select></div>
+            <button class="button dark" type="submit">Registrar préstamo <span>↗</span></button>
+          </form>
+          <div class="list-heading"><h3>Historial de préstamos</h3><span id="loan-count">0</span></div>
+          <div class="table-wrap"><table><thead><tr><th>USUARIO / LIBRO</th><th>FECHA</th><th>ESTADO</th><th></th></tr></thead><tbody id="loans-list"></tbody></table>
+            <p class="empty" id="empty">Todavía no hay préstamos registrados.</p></div>
+        </article>
+      </section>
+      <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+    </main>
+
+    <footer><span>ARQUITECTURA DE MICROSERVICIOS</span><span>Usuarios · Libros · Préstamos</span></footer>
+  </body>
+</html>
